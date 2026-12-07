@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import Icon from "./Icon";
 import { useMe } from "@/lib/api";
 
-const tabs = [["/", "Visa"], ["/countries", "Countries"], ["/services", "Services"], ["/track", "Track"], ["/contact", "Contact"]];
+const tabs = [["/", "Visa"], ["/countries", "Countries"], ["/services", "Services"], ["/eligibility", "Eligibility"], ["/track", "Track"], ["/contact", "Contact"]];
 
 export default function Navbar() {
   const path = usePathname();
@@ -19,9 +19,9 @@ export default function Navbar() {
           <span>Visa4</span>
         </Link>
         <div className="order-last flex w-full justify-center md:order-none md:w-auto">
-          <div className="flex rounded-xl border border-line p-1">
+          <div className="flex max-w-full overflow-x-auto rounded-xl border border-line p-1">
             {tabs.map(([h, l]) => (
-              <Link key={h} href={h} className={`rounded-lg px-4 py-1.5 text-sm font-medium transition ${active(h) ? "bg-sky font-medium text-ocean" : "hover:bg-sky/60"}`}>{l}</Link>
+              <Link key={h} href={h} className={`whitespace-nowrap rounded-lg px-4 py-1.5 text-sm font-medium transition ${active(h) ? "bg-sky font-medium text-ocean" : "hover:bg-sky/60"}`}>{l}</Link>
             ))}
           </div>
         </div>
