@@ -1,8 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Poppins } from "next/font/google";
 import Icon from "./Icon";
 import { useMe } from "@/lib/api";
+
+const logoFont = Poppins({ subsets: ["latin"], weight: "700", style: ["normal", "italic"] });
 
 const tabs = [["/", "Visa"], ["/countries", "Countries"], ["/services", "Services"], ["/eligibility", "Eligibility"], ["/track", "Track"], ["/contact", "Contact"]];
 
@@ -14,9 +17,9 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white">
       <nav className="mx-auto flex max-w-[120rem] flex-wrap items-center justify-between gap-y-2 px-4 py-3 sm:px-8">
-        <Link href="/" className="flex items-center gap-2 font-display text-xl font-semibold">
-          <span className="inline-flex animate-float text-ocean" aria-hidden><Icon name="plane" className="h-6 w-6" /></span>
-          <span>Visa4</span>
+        <Link href="/" className={`${logoFont.className} group flex items-center gap-1 text-3xl tracking-tight`}>
+          <span className="bg-gradient-to-r from-blue-900 to-blue-500 bg-clip-text pr-1 italic text-transparent">Visa</span>
+          <span className="flex h-9 w-9 -rotate-6 items-center justify-center rounded-lg bg-ocean text-2xl text-white shadow-md transition group-hover:rotate-0">4</span>
         </Link>
         <div className="order-last flex w-full justify-center md:order-none md:w-auto">
           <div className="flex max-w-full overflow-x-auto rounded-xl border border-line p-1">

@@ -6,8 +6,6 @@ const links: [string, string][] = [
   ["/services", "Services"], ["/contact", "Contact us"], ["/login", "Log in"],
 ];
 
-const LINKEDIN = "https://www.linkedin.com/in/raees-ul-mujtaba-21a631343";
-
 function Block({ o }: { o: Office }) {
   return (
     <div>
@@ -43,14 +41,6 @@ export default function Footer() {
             {links.map(([h, l]) => <li key={h}><Link href={h} className="transition hover:text-white hover:underline">{l}</Link></li>)}
           </ul>
         </div>
-      </div>
-      <div className="border-t border-white/10">
-        <p className="mx-auto max-w-[120rem] px-4 py-5 text-center text-sm text-white/70 sm:px-8">
-          Developed by{" "}
-          <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="font-medium text-white underline-offset-4 transition hover:text-ocean hover:underline">
-            Raees Ul Mujtaba
-          </a>
-        </p>
       </div>
     </footer>
   );
