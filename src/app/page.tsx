@@ -6,13 +6,6 @@ import CountryCard from "@/components/CountryCard";
 import { groups, byGroup } from "@/lib/data";
 
 const icons = ["globe", "file", "card", "send"];
-const floaters = [
-  { e: "plane", c: "left-[8%] top-[18%] text-5xl", d: 0 },
-  { e: "id", c: "right-[10%] top-[14%] text-6xl", d: 0.8 },
-  { e: "globe", c: "right-[22%] bottom-[12%] text-5xl", d: 1.6 },
-  { e: "luggage", c: "left-[30%] bottom-[8%] text-4xl", d: 0.4 },
-  { e: "pin", c: "right-[4%] top-[55%] text-4xl", d: 1.2 },
-];
 const steps = [
   ["Pick a destination", "See visa types, fees and the documents you need."],
   ["Fill in the form", "Enter your passport and travel details."],
@@ -28,13 +21,11 @@ const faqs = [
 export default function Home() {
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-sky to-white">
-        {floaters.map((f) => (
-          <span key={f.e} aria-hidden className={`absolute hidden animate-float select-none text-ocean/50 md:block ${f.c}`} style={{ animationDelay: `${f.d}s` }}><Icon name={f.e} className="h-12 w-12" /></span>
-        ))}
-        <div className="relative mx-auto max-w-4xl px-4 py-16 text-center sm:py-24">
-          <h1 className="animate-rise font-display text-4xl font-semibold leading-tight sm:text-6xl">Get <RotatingCountry /> Visa Online</h1>
-          <p className="animate-rise mt-4 text-lg text-mute sm:text-xl" style={{ animationDelay: ".2s" }}>Apply online and track every step.</p>
+      <section className="bg-white">
+        <div className="mx-auto max-w-4xl px-4 py-16 text-center sm:py-24">
+          <h1 className="animate-rise font-display text-4xl font-semibold leading-tight sm:text-4xl">Get <RotatingCountry /> Visa Online</h1>
+          <p className="animate-rise mt-4 text-lg text-mute sm:text-xl" style={{ animationDelay: ".2s" }}>With <span className="font-bold">99.3%</span> Approval Rate</p>
+          
           <div className="animate-rise mx-auto mt-8 max-w-2xl" style={{ animationDelay: ".4s" }}><SearchBox /></div>
           <div className="animate-rise mt-8 flex flex-wrap justify-center gap-6 text-mute" style={{ animationDelay: ".6s" }}>
             {["55+ destinations", "Online tracking", "Secure online application"].map((t) => <span key={t} className="inline-flex items-center gap-1.5"><Icon name="check" className="h-4 w-4 text-ocean" />{t}</span>)}
