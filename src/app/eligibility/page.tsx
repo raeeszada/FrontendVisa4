@@ -22,10 +22,6 @@ const QS: Q[] = [
   { id: "nationality", icon: "globe", tag: "NATIONALITY", title: "Which passport do you hold?", ask: "What is your nationality?", kind: "text", ph: "For example, Pakistani" },
   { id: "purpose", icon: "briefcase", tag: "PURPOSE", title: "What is the purpose of your trip?", ask: "What is the main purpose of your trip?", kind: "choice", opts: [
     { v: "tourism", label: "Tourism or holiday", say: ["tourism", "tourist", "holiday", "vacation", "travel", "tour", "visit"] },
-    { v: "business", label: "Business", say: ["business", "meeting", "conference"] },
-    { v: "study", label: "Study", say: ["study", "student", "university", "college", "education"] },
-    { v: "work", label: "Work", say: ["work", "job", "employment"] },
-    { v: "family", label: "Visiting family or friends", say: ["family", "relative", "relatives", "friend", "friends", "spouse", "parents"] },
   ] },
   { id: "passport", icon: "id", tag: "PASSPORT", title: "Let's check your passport.", ask: "How long is your passport valid for?", kind: "choice", opts: [
     { v: "gt12", label: "More than 12 months", say: ["more than twelve", "more than 12", "over a year", "over twelve", "above a year", "a year or more", "one year or more", "long"] },
