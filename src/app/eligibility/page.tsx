@@ -14,6 +14,8 @@ type Rec = { lang: string; interimResults: boolean; maxAlternatives: number; sta
 type RecCtor = new () => Rec;
 
 const PHONE_RX = /^\+?[0-9 ()-]{7,20}$/;
+const BLOCKED = ["study", "work"];
+const BLOCK_MSG = "This platform provides only visit, holiday and business visas.";
 
 const QS: Q[] = [
   { id: "name", icon: "user", tag: "FULL NAME", title: "Let's begin your eligibility check.", ask: "What is your full name?", kind: "text", ph: "Enter your full name" },
@@ -21,6 +23,10 @@ const QS: Q[] = [
   { id: "destination", icon: "plane", tag: "DESTINATION", title: "Where are you planning to travel?", ask: "Which country do you want to visit?", kind: "country", ph: "Search country" },
   { id: "purpose", icon: "briefcase", tag: "PURPOSE", title: "What is the purpose of your trip?", ask: "What is the main purpose of your trip?", kind: "choice", opts: [
     { v: "tourism", label: "Tourism or holiday", say: ["tourism", "tourist", "holiday", "vacation", "travel", "tour", "visit"] },
+    { v: "family", label: "Family holiday or visit", say: ["family", "family holiday", "family holidays", "family visit", "relative", "relatives"] },
+    { v: "business", label: "Business visa", say: ["business", "business visa", "business trip", "meeting", "conference"] },
+    { v: "study", label: "Study visa", say: ["study", "studies", "study visa", "student visa", "education"] },
+    { v: "work", label: "Work permit", say: ["work", "job", "work permit", "work visa", "employment"] },
   ] },
   { id: "passport", icon: "id", tag: "PASSPORT", title: "Let's check your passport.", ask: "How long is your passport valid for?", kind: "choice", opts: [
     { v: "gt12", label: "More than 12 months", say: ["more than twelve", "more than 12", "over a year", "over twelve", "above a year", "a year or more", "one year or more", "long"] },
@@ -167,13 +173,15 @@ export default function Eligibility() {
     setStage("sending");
     const { name, phone, ...rest } = all;
     try {
-      const r = await post<Result>("/api/eligibility", { name, phone, mode, answers: { ...rest, nationality: "Pakistani" } });
+      // family visit is sent to the API as tourism, business stays business
+      const r = await post<Result>("/api/eligibility", { name, phone, mode, answers: { ...rest, purpose: rest.purpose === "business" ? "business" : "tourism", nationality: "Pakistani" } });
       setResult(r); setRanMode(mode); setStage("result");
     } catch (e) { setErr(errMsg(e)); setMode("chat"); setStage("quiz"); }
   }
   function commit(v: string) {
     const all = { ...ans, [QS[step].id]: v };
     setAns(all); setErr("");
+    if (QS[step].id === "purpose" && BLOCKED.includes(v)) { setErr(BLOCK_MSG); return; }
     if (step < QS.length - 1) setStep(step + 1); else void finish(all);
   }
   const commitRef = useRef(commit);
@@ -221,6 +229,13 @@ export default function Eligibility() {
         setVs("thinking"); setHeard(said);
         const v = said ? parseAnswer(qq, said) : null;
         if (v === null) { tries++; if (tries < 3) await speak(said ? "Sorry, I did not catch that." : "I did not hear anything."); continue; }
+        if (qq.id === "purpose" && BLOCKED.includes(v)) {
+          commitRef.current(v);
+          setVs("speaking");
+          await speak(BLOCK_MSG);
+          tries++;
+          continue;
+        }
         if (qq.kind === "text" || qq.kind === "tel") {
           setText(v);
           await speak(`I heard ${qq.kind === "tel" ? v.split("").join(" ") : v}. Is that correct?`);

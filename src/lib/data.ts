@@ -42,3 +42,16 @@ export const etaDays = (c: Country, vi = 0) => {
   const n = Number((c.visas[vi].days.match(/\d+/g) ?? ["30"]).pop());
   return n + ((countries.findIndex((x) => x.slug === c.slug) * 3) % 5);
 };
+
+// ---------- PKR prices ----------
+export const USD_TO_PKR = 277; // rate badle to sirf yahan change karein
+export const SERVICE_FEE_PKR = 22000; // temporary raqam, asal service fee yahan likhein
+
+export const pkr = (n: number) => `Rs ${Math.round(n).toLocaleString("en-US")}`;
+
+// visa.fee (USD) ko embassy fee maana gaya hai
+export const feeParts = (usdFee: number, travelers = 1) => {
+  const embassy = Math.round(usdFee * USD_TO_PKR) * travelers;
+  const service = SERVICE_FEE_PKR * travelers;
+  return { embassy, service, total: embassy + service };
+};

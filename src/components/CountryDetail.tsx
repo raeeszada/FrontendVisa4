@@ -2,7 +2,7 @@
 import Icon from "./Icon";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Country, countries, groups, etaDays } from "@/lib/data";
+import { Country, countries, groups, etaDays, feeParts, pkr } from "@/lib/data";
 import Flag from "./Flag";
 import CountryPhoto from "./CountryPhoto";
 import { landmarkName } from "@/lib/photos";
@@ -29,6 +29,8 @@ export default function CountryDetail({ c }: { c: Country }) {
   }, []);
 
   const v = c.visas[vi];
+  const one = feeParts(v.fee);
+  const all = feeParts(v.fee, n);
   const g = groups.find((x) => x.id === c.group)!;
   const pct = Math.round((done.length / c.docs.length) * 100);
   const toggle = (d: string) => setDone((x) => (x.includes(d) ? x.filter((i) => i !== d) : [...x, d]));
@@ -83,7 +85,7 @@ export default function CountryDetail({ c }: { c: Country }) {
                   className={`rounded-full border px-4 py-1.5 text-sm font-medium uppercase transition duration-200 hover:-translate-y-0.5 ${i === vi ? "border-ocean bg-ocean text-white shadow-md" : "border-line hover:border-ocean"}`}>{x.type.replace(" visa", "")}</button>
               ))}
               <span className="rounded-full border border-line px-4 py-1.5 text-sm font-medium">STANDARD</span>
-              <p className="ml-auto flex items-center gap-2 text-3xl font-semibold"><Icon name="user" className="h-7 w-7 text-mute" /> <span key={v.fee} className="inline-block animate-pop">${v.fee}</span></p>
+              <p className="ml-auto flex items-center gap-2 text-3xl font-semibold"><Icon name="user" className="h-7 w-7 text-mute" /> <span key={v.fee} className="inline-block animate-pop">{pkr(one.total)}</span></p>
             </div>
             <div key={vi} className="mt-5 grid grid-cols-2 gap-4 lg:grid-cols-4">
               {[["Visa Type", v.type.replace(" visa", "")], ["Stay", v.stay], ["Validity", v.validity], ["Entry Type", v.entry]].map(([l, val], i) => (
@@ -92,12 +94,19 @@ export default function CountryDetail({ c }: { c: Country }) {
                 </div>
               ))}
             </div>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {([["Embassy fee", all.embassy], ["Service fee", all.service]] as [string, number][]).map(([l, amount]) => (
+                <div key={l} className="flex items-center justify-between rounded-lg border border-line p-4">
+                  <span className="text-mute">{l}</span><b className="font-display text-xl">{pkr(amount)}</b>
+                </div>
+              ))}
+            </div>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <button aria-label="Fewer travelers" className="btn-ghost !px-4 !py-2 text-xl" onClick={() => setN(Math.max(1, n - 1))}>-</button>
                 <span className="w-28 text-center font-medium">{n} traveler{n > 1 ? "s" : ""}</span>
                 <button aria-label="More travelers" className="btn-ghost !px-4 !py-2 text-xl" onClick={() => setN(Math.min(10, n + 1))}>+</button>
-                <span className="ml-2 text-lg">Total <b key={n} className="inline-block animate-rise font-display text-3xl text-ocean">${v.fee * n}</b></span>
+                <span className="ml-2 text-lg">Total <b key={n} className="inline-block animate-rise font-display text-3xl text-ocean">{pkr(all.total)}</b></span>
               </div>
               <Link href={`/apply?country=${c.slug}&visa=${encodeURIComponent(v.type)}`} className="btn !px-8">Apply for {v.type}</Link>
             </div>
@@ -127,7 +136,7 @@ export default function CountryDetail({ c }: { c: Country }) {
 
           <section id="disclaimer" className={card}>
             <h2 className="font-display text-xl font-semibold">Plan Disclaimer</h2>
-            <p className="mt-2 text-mute">Fees are shown in US dollars and may change. The final decision on every visa is made by the embassy, and timelines are estimates.</p>
+            <p className="mt-2 text-mute">Fees are shown in Pakistani rupees and may change with the exchange rate. The final decision on every visa is made by the embassy, and timelines are estimates.</p>
           </section>
 
           <section id="documents" className={card}>
@@ -158,7 +167,7 @@ export default function CountryDetail({ c }: { c: Country }) {
               <li>Your passport must be valid for at least 6 months.</li>
               <li>Keep the documents from the checklist ready.</li>
               <li>Processing starts after your documents are verified.</li>
-              <li>Fees are shown per traveler in US dollars.</li>
+              <li>Fees are shown per traveler in Pakistani rupees.</li>
             </ul>
           </section>
 

@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { Country } from "@/lib/data";
+import { Country, feeParts, pkr } from "@/lib/data";
 import Flag from "./Flag";
 import VisaDate from "./VisaDate";
 import CountryPhoto from "./CountryPhoto";
 
 export default function CountryCard({ c }: { c: Country }) {
-  const from = c.visas[0].fee;
+  const from = feeParts(c.visas[0].fee).total; // embassy fee + service fee
   const delay = (c.slug.length % 5) * 0.5;
   return (
     <Link
@@ -20,7 +20,7 @@ export default function CountryCard({ c }: { c: Country }) {
         <h3 className="font-display text-2xl font-semibold leading-tight">{c.name}</h3>
         <VisaDate c={c} />
         <p className="mt-3 flex items-center justify-between text-lg">
-          <span>From <b>${from}</b></span>
+          <span>From <b>{pkr(from)}</b></span>
           <span className="font-medium text-ocean opacity-0 transition group-hover:translate-x-1 group-hover:opacity-100">View visa</span>
         </p>
       </div>
