@@ -19,7 +19,6 @@ const QS: Q[] = [
   { id: "name", icon: "user", tag: "FULL NAME", title: "Let's begin your eligibility check.", ask: "What is your full name?", kind: "text", ph: "Enter your full name" },
   { id: "phone", icon: "phone", tag: "MOBILE NUMBER", title: "We'll need a way to reach you.", ask: "What is your mobile number? WhatsApp is preferred.", kind: "tel", ph: "+971 50 123 4567" },
   { id: "destination", icon: "plane", tag: "DESTINATION", title: "Where are you planning to travel?", ask: "Which country do you want to visit?", kind: "country", ph: "Search country" },
-  { id: "nationality", icon: "globe", tag: "NATIONALITY", title: "Which passport do you hold?", ask: "What is your nationality?", kind: "text", ph: "For example, Pakistani" },
   { id: "purpose", icon: "briefcase", tag: "PURPOSE", title: "What is the purpose of your trip?", ask: "What is the main purpose of your trip?", kind: "choice", opts: [
     { v: "tourism", label: "Tourism or holiday", say: ["tourism", "tourist", "holiday", "vacation", "travel", "tour", "visit"] },
   ] },
@@ -168,7 +167,7 @@ export default function Eligibility() {
     setStage("sending");
     const { name, phone, ...rest } = all;
     try {
-      const r = await post<Result>("/api/eligibility", { name, phone, mode, answers: rest });
+      const r = await post<Result>("/api/eligibility", { name, phone, mode, answers: { ...rest, nationality: "Pakistani" } });
       setResult(r); setRanMode(mode); setStage("result");
     } catch (e) { setErr(errMsg(e)); setMode("chat"); setStage("quiz"); }
   }

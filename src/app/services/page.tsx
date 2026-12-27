@@ -29,8 +29,8 @@ export default function Services() {
       <section className="bg-gradient-to-br from-ink to-[#1b3f78] text-white">
         <div className="mx-auto grid max-w-[120rem] sm:px-8 items-center gap-10 px-4 py-16 md:grid-cols-2">
           <div>
-            <h1 className="animate-rise font-display text-4xl font-semibold leading-tight sm:text-5xl">Visa consultancy for study, work and travel</h1>
-            <p className="animate-rise mt-4 text-lg text-white/80" style={{ animationDelay: ".15s" }}>Get guidance on student, tourist and business visas, from choosing the right one to submitting your application.</p>
+            <h1 className="animate-rise font-display text-4xl font-semibold leading-tight sm:text-5xl">Visa consultancy platform for tourism and visit visas</h1>
+            <p className="animate-rise mt-4 text-lg text-white/80" style={{ animationDelay: ".15s" }}>Get guidance on tourist and visit visas, from choosing the right one to submitting your application.</p>
             <div className="animate-rise mt-7 flex flex-wrap gap-3" style={{ animationDelay: ".3s" }}>
               <Link href="/contact#form" className="btn">Book free consultation</Link>
               <Link href="/apply" className="inline-flex items-center justify-center rounded-lg border border-white/70 px-5 py-3 font-medium transition duration-200 hover:-translate-y-1 hover:bg-white/10">Apply now</Link>
