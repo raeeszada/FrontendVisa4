@@ -25,6 +25,8 @@ export default function Footer() {
             Visa<span className="text-ocean">4</span>
           </Link>
           <p className="mt-3 text-base text-white/70">Apply for your visa online and track every step.</p>
+          <p className="mt-4 text-sm font-medium">Euroworld Services (SMC-Private) Limited</p>
+          <p className="mt-1 text-sm text-white/70">SECP CUIN 0374051, NTN K956309</p>
           {CONTACT.email && <p className="mt-3 text-sm text-white/80">{CONTACT.email}</p>}
         </div>
         <div className="text-sm">
@@ -42,6 +44,7 @@ export default function Footer() {
           </ul>
         </div>
       </div>
+      <p className="border-t border-white/10 px-4 py-4 text-center text-sm text-white/60">© {new Date().getFullYear()} Euroworld Services (SMC-Private) Limited. All rights reserved.</p>
     </footer>
   );
 }
